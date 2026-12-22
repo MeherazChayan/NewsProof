@@ -36,7 +36,7 @@ function getApiBase() {
   return withApiPrefix(process.env.NEXT_PUBLIC_API_BASE_URL);
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${getApiBase()}${path}`, {
     ...init,
     cache: "no-store",
@@ -60,10 +60,10 @@ export async function verifyUrl(url: string): Promise<VerificationResult> {
   });
 }
 
-export async function verifyText(text: string): Promise<VerificationResult> {
+export async function verifyText(text: string, direct_claim = false): Promise<VerificationResult> {
   return request<VerificationResult>("/verify/text", {
     method: "POST",
-    body: JSON.stringify({ text })
+    body: JSON.stringify({ text, direct_claim })
   });
 }
 

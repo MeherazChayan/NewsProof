@@ -27,6 +27,7 @@ class ExtractedPayload:
     normalized_text: str
     content_hash: str
     metadata: dict
+    original_bytes: bytes | None = None
 
 
 @dataclass
@@ -70,6 +71,7 @@ async def fetch_url_content(url: str, fast_mode: bool = False) -> ExtractedPaylo
         )
     html = response.text
     payload = _build_payload_from_html(url, html)
+    payload.original_bytes = response.content
     payload.metadata["url_fetch_debug"] = {
         "submitted_url": url,
         "normalized_url": canonicalize_url(url),
@@ -432,10 +434,10 @@ def _build_payload_from_html(url: str, html: str) -> ExtractedPayload:
     full_soup = _parse_html(html)
     if soup is None or full_soup is None:
         return build_url_fallback_payload(url)
+    # Cleanup strips scripts, including structured author and publisher data.
+    json_ld = _extract_article_json_ld(full_soup)
     _remove_wayback_noise(soup)
     _remove_wayback_noise(full_soup)
-
-    json_ld = _extract_article_json_ld(full_soup)
     fallback_title = _clean_title_text(full_soup.title.string) if full_soup.title and full_soup.title.string else None
     title = _select_title(full_soup, json_ld, doc, fallback_title)
     author = (

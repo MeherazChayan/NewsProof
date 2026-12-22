@@ -8,6 +8,7 @@ describe("ResultFooter", () => {
       <ResultFooter
         result={{
           job_id: "job-1",
+          input_type: "url",
           status: "Not Verifiable",
           headline_message: "Not verifiable",
           short_reason: "No proof",

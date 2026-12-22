@@ -26,3 +26,10 @@ frontend/.env*.local
 *.pyo
 *.pyd
 Thumbs.db
+
+backend/pilot*/
+backend/pilot.db
+backend/local.db
+backend/benchmark*/
+experiments/development/cache/
+experiments/development/runs/

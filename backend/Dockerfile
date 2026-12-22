@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
     libpq-dev \
     postgresql-client \
-    tesseract-ocr \
+    tesseract-ocr tesseract-ocr-ben \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .

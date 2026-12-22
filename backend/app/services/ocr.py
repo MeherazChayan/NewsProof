@@ -61,7 +61,7 @@ def _extract_text_details_from_image_object(image: Image.Image, source: str) -> 
 
     processed = _preprocess_for_ocr(decoded)
     try:
-        data = pytesseract.image_to_data(processed, output_type=pytesseract.Output.DICT)
+        data = pytesseract.image_to_data(processed, lang="eng+ben", output_type=pytesseract.Output.DICT)
     except Exception:
         return _ocr_failure("ocr_error", "OCR could not be completed for the decoded image.", width=width, height=height, image_format=image_format)
 

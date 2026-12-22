@@ -1,5 +1,5 @@
 from functools import lru_cache
-from typing import List
+from typing import List, Literal
 
 from pydantic import computed_field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -8,6 +8,23 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
+    verification_architecture: Literal["V2", "V3-A", "V3-B", "V4"] = "V2"
+    v4_rerank_model: str = "rerank-v3.5"
+    v4_fact_checks: bool = True
+    v3_queries: int = 6
+    v3_pages: int = 8
+    v3_passages: int = 5
+    v3_model_calls: int = 12
+    v3_retries: int = 1
+    v3_followup: bool = True
+    v3_cache: str = "uploads/v3-cache"
+    v3_cache_hours: int = 24
+    v3_min_interval: float = 3.2
+    assessment_url: str = ""
+    assessment_key: str = ""
+    assessment_model: str = ""
+    participant_hashes: list[str] = []
+    trusted_records: dict = {}
     app_env: str = "development"
     database_url: str = "postgresql+psycopg://postgres:postgres@postgres:5432/newsproof"
     redis_url: str = "redis://redis:6379/0"
@@ -15,6 +32,7 @@ class Settings(BaseSettings):
     google_programmable_search_api_key: str | None = None
     google_programmable_search_engine_id: str | None = None
     brave_search_api_key: str | None = None
+    serper_api_key: str | None = None
     youtube_data_api_key: str | None = None
     faster_whisper_model_size: str = "small"
     faster_whisper_device: str = "cpu"
@@ -45,6 +63,7 @@ class Settings(BaseSettings):
         "google_programmable_search_api_key",
         "google_programmable_search_engine_id",
         "brave_search_api_key",
+        "serper_api_key",
         "youtube_data_api_key",
         "platform_signing_private_key_b64",
         "tsa_url",

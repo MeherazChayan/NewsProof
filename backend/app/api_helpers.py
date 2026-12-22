@@ -1,3 +1,5 @@
+from sqlalchemy.orm import object_session
+from app.services.report import with_feedback
 from app.schemas import AuditEntryResponse, HistoryItemResponse, HistoryResponse, VerificationResultResponse
 
 
@@ -10,7 +12,7 @@ def job_to_response(job) -> VerificationResultResponse:
         short_reason=job.short_reason,
         content_preview=job.content_preview or {},
         proof_summary=job.proof_summary or {},
-        analysis_report=job.analysis_report or {},
+        analysis_report=with_feedback(object_session(job), job),
         layer_results=job.layer_results or {},
         audit_trail=[
             AuditEntryResponse(

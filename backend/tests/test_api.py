@@ -5,12 +5,12 @@ def test_verify_text_and_history(client):
     response = client.post("/api/v1/verify/text", json={"text": "This is a long enough body of text for verification."})
     assert response.status_code == 200
     payload = response.json()
-    assert payload["status"] == "Unverified"
+    assert payload["status"] == "Processed"
     assert len(payload["audit_trail"]) >= 1
     assert "analysis_report" in payload
     assert payload["input_type"] == "text"
-    assert payload["proof_summary"]["verification_record_id"]
-    assert payload["proof_summary"]["verification_manifest_id"]
+    assert payload["analysis_report"]["version"] == "dis-1"
+    assert payload["analysis_report"]["provenance"]["sha256"]
 
     history = client.get("/api/v1/history")
     assert history.status_code == 200
@@ -99,7 +99,7 @@ def test_content_records_crud(client):
 
 
 def test_url_verification_happy_path(client, monkeypatch):
-    async def fake_fetch(_url: str):
+    async def fake_fetch(_url: str, fast_mode=False):
         return ExtractedPayload(
             title="Trusted article",
             author="Reporter",
@@ -112,13 +112,13 @@ def test_url_verification_happy_path(client, monkeypatch):
             metadata={},
         )
 
-    monkeypatch.setattr("app.services.verification.fetch_url_content", fake_fetch)
+    monkeypatch.setattr("app.services.report.fetch_url_content", fake_fetch)
     response = client.post("/api/v1/verify/url", json={"url": "https://example.com/story"})
     assert response.status_code == 200
-    assert response.json()["headline_message"] in {"Not Verifiable", "Likely Verified", "Verified", "Unverified"}
+    assert response.json()["analysis_report"]["metadata"]["author"] == "Reporter"
 
 
-def test_consensus_vote_updates_job(client):
+def test_legacy_consensus_rejected_on_claim_report(client):
     verify_response = client.post("/api/v1/verify/text", json={"text": "This is a long enough body of text for verification."})
     job_id = verify_response.json()["job_id"]
 
@@ -133,7 +133,7 @@ def test_consensus_vote_updates_job(client):
             "evidence_url": "https://example.com/evidence"
         },
     )
-    assert vote_response.status_code == 400
+    assert vote_response.status_code == 409
 
 
 def test_text_feedback_submission_and_summary(client):
@@ -141,62 +141,47 @@ def test_text_feedback_submission_and_summary(client):
     assert verify_response.status_code == 200
     job_id = verify_response.json()["job_id"]
 
-    feedback_response = client.post(
-        f"/api/v1/feedback/{job_id}",
-        json={
-            "feedback_type": "source_suggestion",
-            "feedback_text": "Consider the official press release as an additional source.",
-            "submitted_by": "Researcher",
-            "user_role": "expert",
-            "linked_source_url": "https://example.com/press-release",
-        },
-    )
+    url = f"/api/v1/results/{job_id}"
+    feedback_response = client.post(url+"/claims/0/feedback", json={
+        "participant":"11111111-1111-4111-a111-111111111111",
+        "comment":"Consider the official press release.",
+        "source":"https://example.com/press-release"})
     assert feedback_response.status_code == 200
-    assert feedback_response.json()["feedback_type"] == "source_suggestion"
-
-    summary_response = client.get(f"/api/v1/feedback/{job_id}")
-    assert summary_response.status_code == 200
-    assert summary_response.json()["totals"]["feedback_count"] == 1
-    assert summary_response.json()["feedback_entries"][0]["submitted_by"] == "Researcher"
+    claim = client.get(url).json()["analysis_report"]["claims"][0]
+    assert claim["feedback"][0]["source"] == "https://example.com/press-release"
+    assert claim["community"]["count"] == 0
 
 
-def test_repeated_text_verification_creates_new_text_version(client):
-    first = client.post("/api/v1/verify/text", json={"text": "Repeated verification text should version correctly."})
-    assert first.status_code == 200
-    assert first.json()["proof_summary"]["current_version"] == 1
-
-    second = client.post("/api/v1/verify/text", json={"text": "Repeated verification text should version correctly."})
-    assert second.status_code == 200
-    assert second.json()["proof_summary"]["current_version"] == 2
-    assert second.json()["proof_summary"]["previous_version_id"] is not None
-
-    summary_response = client.get(f"/api/v1/consensus/{second.json()['job_id']}")
-    assert summary_response.status_code == 400
+def test_explicit_text_revision(client):
+    first = client.post("/api/v1/verify/text", json={"text":"Dhaka is a city."}).json()
+    second = client.post("/api/v1/results/"+first["job_id"]+"/revisions", json={"text":"Dhaka is a capital."}).json()
+    assert second["analysis_report"]["parent_id"] == first["job_id"]
+    assert second["analysis_report"]["submitted"] == "Dhaka is a city."
 
 
-def test_consensus_votes_persist_across_same_link_verifications(client, monkeypatch):
-    async def fake_fetch(_url: str):
+def test_claim_votes_do_not_transfer_across_versions(client, monkeypatch):
+    async def fake_fetch(_url: str, fast_mode=False):
         return ExtractedPayload(
             title="CNN article",
             author="Hanako Montgomery",
             publish_time=None,
             canonical_url="https://www.cnn.com/2026/03/19/world/example-story",
-            main_text="cnn example story body",
+            main_text="The story was published yesterday.",
             hero_image_url=None,
-            normalized_text="cnn example story body",
+            normalized_text="The story was published yesterday.",
             content_hash="cnn-same-link-hash",
             metadata={"publisher_name": "CNN", "source_domain": "www.cnn.com"},
         )
 
-    monkeypatch.setattr("app.services.verification.fetch_url_content", fake_fetch)
+    monkeypatch.setattr("app.services.report.fetch_url_content", fake_fetch)
 
     first = client.post("/api/v1/verify/url", json={"url": "https://www.cnn.com/2026/03/19/world/example-story"})
     assert first.status_code == 200
     first_job_id = first.json()["job_id"]
 
     vote_response = client.post(
-        f"/api/v1/consensus/{first_job_id}/votes",
-        json={"reporter_name": "Reader", "vote_value": 1},
+        f"/api/v1/results/{first_job_id}/claims/0/feedback",
+        json={"participant":"11111111-1111-4111-a111-111111111111","vote":True},
     )
     assert vote_response.status_code == 200
 
@@ -204,9 +189,9 @@ def test_consensus_votes_persist_across_same_link_verifications(client, monkeypa
     assert second.status_code == 200
     second_job_id = second.json()["job_id"]
 
-    summary_response = client.get(f"/api/v1/consensus/{second_job_id}")
+    summary_response = client.get(f"/api/v1/results/{second_job_id}")
     assert summary_response.status_code == 200
-    assert summary_response.json()["totals"]["vote_count"] == 1
+    assert summary_response.json()["analysis_report"]["claims"][0]["community"]["count"] == 0
 
 
 def test_verify_audio_upload(client):
@@ -216,8 +201,8 @@ def test_verify_audio_upload(client):
     )
     assert response.status_code == 200
     payload = response.json()
-    assert payload["status"] == "Not Verifiable"
-    assert payload["content_preview"]["title"].startswith("Audio upload:")
+    assert payload["analysis_report"]["status"] == "Unable to Assess"
+    assert payload["analysis_report"]["provenance"]["sha256"]
 
 
 def test_verify_video_upload(client):
@@ -227,8 +212,8 @@ def test_verify_video_upload(client):
     )
     assert response.status_code == 200
     payload = response.json()
-    assert payload["status"] == "Not Verifiable"
-    assert payload["content_preview"]["title"].startswith("Video upload:")
+    assert payload["analysis_report"]["status"] == "Unable to Assess"
+    assert payload["analysis_report"]["provenance"]["sha256"]
 
 
 def test_video_upload_uses_video_size_limit(client):

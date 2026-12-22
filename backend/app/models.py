@@ -19,6 +19,7 @@ class JobInputType(str, enum.Enum):
 
 
 class JobStatus(str, enum.Enum):
+    processed = "Processed"
     verified = "Verified"
     likely_verified = "Likely Verified"
     not_verifiable = "Not Verifiable"
@@ -152,6 +153,7 @@ class ContentRecord(Base):
 
 class VerificationJob(Base):
     __tablename__ = "verification_jobs"
+    parent_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("verification_jobs.id"))
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
     input_type: Mapped[JobInputType] = mapped_column(
@@ -607,3 +609,15 @@ class VerificationLog(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
     manifest: Mapped[ProvenanceManifest | None] = relationship(back_populates="verification_logs")
+
+
+class ClaimFeedback(Base):
+    __tablename__ = "claim_feedback"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    job_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("verification_jobs.id"))
+    claim_index: Mapped[int]
+    participant: Mapped[str] = mapped_column(String(64))
+    vote: Mapped[bool | None]
+    comment: Mapped[str | None] = mapped_column(Text)
+    source: Mapped[str | None] = mapped_column(Text)
+    __table_args__ = (UniqueConstraint("job_id", "claim_index", "participant", name="uq_claim_participant"),)

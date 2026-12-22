@@ -1,4 +1,5 @@
 export type VerificationStatus =
+  | "Processed"
   | "Verified"
   | "Likely Verified"
   | "Not Verifiable"

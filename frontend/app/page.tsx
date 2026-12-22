@@ -13,8 +13,7 @@ export default function HomePage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base text-black/70">
             Submit a URL, paste article text, or upload image, audio, and video files. NewsProof extracts what it can,
-            checks trusted publisher proofs, adds supporting semantic evidence, and records every step in a
-            tamper-evident audit trail.
+            checks each factual claim against supporting and contradicting evidence, and shows provenance and community feedback separately.
           </p>
           <div className="mt-6 flex gap-3 text-sm">
             <Link className="rounded-full bg-ink px-4 py-2 text-white" href="/history">

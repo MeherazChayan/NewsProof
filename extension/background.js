@@ -76,7 +76,7 @@ async function verifyActiveTab() {
   const payload = {
     pageUrl: url,
     domain: new URL(url).hostname,
-    status: result.status,
+    status: result.analysis_report?.status || result.status,
     shortReason: result.short_reason,
     headlineMessage: result.headline_message,
     jobId: result.job_id,

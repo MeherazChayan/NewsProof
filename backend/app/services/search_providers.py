@@ -47,6 +47,78 @@ class SearchProvider(ABC):
         return round(min(1.0, (overlap * 0.7) + (rank_score * 0.3) + domain_bonus), 3)
 
 
+class SerperSearchProvider(SearchProvider):
+    """Google organic results via Serper. Each search makes at most one request."""
+
+    provider_name = "serper"
+    endpoint = "https://google.serper.dev/search"
+
+    def is_configured(self) -> bool:
+        return bool(self.settings.serper_api_key)
+
+    def search(self, query: str, expected_domain: str | None = None, limit: int = 5) -> ProviderSearchResult:
+        def failure(reason):
+            return ProviderSearchResult(self.provider_name, [], reason)
+
+        if not self.is_configured():
+            return failure("provider_not_configured")
+        if not query.strip() or limit < 1:
+            return failure("invalid_query")
+        count = min(limit, 10)
+        q = f"site:{expected_domain} {query}" if expected_domain else query
+        try:
+            response = httpx.post(self.endpoint, json={"q": q, "num": count},
+                                  headers={"X-API-KEY": self.settings.serper_api_key},
+                                  timeout=self._request_timeout(), follow_redirects=False)
+            if response.status_code in (401, 403):
+                return failure("provider_auth_failed")
+            if response.status_code in (402, 429):
+                return failure("provider_limit_reached")
+            response.raise_for_status()
+            payload = response.json()
+        except httpx.HTTPError as exc:
+            return failure(f"request_failed:{type(exc).__name__}")
+        except ValueError:
+            return failure("invalid_response")
+        if not isinstance(payload, dict) or payload.get("error") or not isinstance(payload.get("organic"), list):
+            return failure("invalid_response")
+        if not payload["organic"]:
+            return failure("no_results")
+        results = []
+        seen = set()
+        for rank, item in enumerate(payload["organic"]):
+            if not isinstance(item, dict) or not isinstance(item.get("link"), str):
+                continue
+            url = item["link"].strip()
+            try:
+                parsed = httpx.URL(url)
+            except httpx.InvalidURL:
+                continue
+            if parsed.scheme not in ("http", "https") or not parsed.host or url in seen:
+                continue
+            seen.add(url)
+            title = str(item.get("title") or "").strip()
+            snippet = item.get("snippet")
+            snippet = snippet.strip() if isinstance(snippet, str) else ""
+            results.append(dict(title=title, url=url, snippet=snippet, domain=parsed.host,
+                                provider=self.provider_name,
+                                score=self._score_result(query, title, snippet, rank, expected_domain, parsed.host),
+                                explanation="Google organic search result retrieved via Serper."))
+            if len(results) == count:
+                break
+        if not results:
+            return failure("invalid_response")
+        return ProviderSearchResult(self.provider_name, results, None)
+
+
+def select_provider(settings: Settings) -> SearchProvider:
+    brave = BraveSearchProvider(settings)
+    for provider in (brave, GoogleSearchProvider(settings), SerperSearchProvider(settings)):
+        if provider.is_configured():
+            return provider
+    return brave
+
+
 class GoogleSearchProvider(SearchProvider):
     provider_name = "google_programmable_search"
     endpoint = "https://www.googleapis.com/customsearch/v1"

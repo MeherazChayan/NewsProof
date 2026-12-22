@@ -22,6 +22,7 @@ class UrlVerificationRequest(BaseModel):
 
 
 class TextVerificationRequest(BaseModel):
+    direct_claim: bool = False
     text: str = Field(min_length=10, max_length=50000)
 
 

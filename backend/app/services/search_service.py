@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from urllib.parse import parse_qs, unquote, urlparse
 
 from app.config import get_settings
-from app.services.search_providers import BraveSearchProvider, SearchProvider
+from app.services.search_providers import SearchProvider, select_provider
 
 
 @dataclass
@@ -23,31 +23,31 @@ class SearchService:
     def __init__(self) -> None:
         self.settings = get_settings()
         self.providers: list[SearchProvider] = [
-            BraveSearchProvider(self.settings),
+            select_provider(self.settings),
         ]
 
     def search(self, query: str, expected_domain: str | None = None, limit: int = 5) -> list[WebSearchCandidate]:
         return self.search_with_debug(query, expected_domain=expected_domain, limit=limit)["results"]
 
     def search_with_debug(self, query: str, expected_domain: str | None = None, limit: int = 5) -> dict:
+        provider = self.providers[0]
         if not query.strip():
             return {
                 "results": [],
                 "failure_reason": "empty_query",
                 "provider_attempts": [],
                 "providers_used": [],
-                "provider_status": {"brave": "not_called"},
+                "provider_status": {provider.provider_name: "not_called"},
                 "stopped_by_budget": False,
             }
 
-        brave_provider = self.providers[0]
-        if not brave_provider.is_configured():
+        if not provider.is_configured():
             return {
                 "results": [],
                 "failure_reason": "provider_not_configured",
                 "provider_attempts": [
                     {
-                        "provider": brave_provider.provider_name,
+                        "provider": provider.provider_name,
                         "query": query,
                         "result_count": 0,
                         "failure_reason": "provider_not_configured",
@@ -56,7 +56,7 @@ class SearchService:
                     }
                 ],
                 "providers_used": [],
-                "provider_status": {"brave": "missing"},
+                "provider_status": {provider.provider_name: "missing"},
                 "stopped_by_budget": False,
             }
 
@@ -66,7 +66,7 @@ class SearchService:
 
         for query_variant in self._query_variants(query, expected_domain)[: self.MAX_QUERY_VARIANTS]:
             variant_results: list[WebSearchCandidate] = []
-            response = brave_provider.search(query_variant, expected_domain=expected_domain, limit=limit)
+            response = provider.search(query_variant, expected_domain=expected_domain, limit=limit)
             results = [
                 WebSearchCandidate(
                     title=str(item.get("title") or ""),
@@ -99,7 +99,7 @@ class SearchService:
                         "failure_reason": failure_reason,
                         "provider_attempts": provider_attempts,
                         "providers_used": [],
-                        "provider_status": {"brave": failure_reason},
+                        "provider_status": {provider.provider_name: failure_reason},
                         "stopped_by_budget": False,
                     }
             for candidate in variant_results:
@@ -124,7 +124,7 @@ class SearchService:
             "failure_reason": failure_reason,
             "provider_attempts": provider_attempts,
             "providers_used": providers_used,
-            "provider_status": {"brave": "configured" if providers_used else ("no_results" if failure_reason == "no_results_returned" else failure_reason or "configured")},
+            "provider_status": {provider.provider_name: "configured" if providers_used else ("no_results" if failure_reason == "no_results_returned" else failure_reason or "configured")},
             "stopped_by_budget": False,
         }
 

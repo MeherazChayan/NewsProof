@@ -1,3 +1,4 @@
+from app.routers import claims
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.exc import OperationalError
@@ -23,6 +24,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(claims.router, prefix="/api/v1")
 app.include_router(verify.router, prefix="/api/v1")
 app.include_router(results.router, prefix="/api/v1")
 app.include_router(audit.router, prefix="/api/v1")

@@ -21,7 +21,7 @@ async def verify_url(payload: UrlVerificationRequest, request: Request, fast: bo
 @router.post("/text", response_model=VerificationResultResponse)
 def verify_text(payload: TextVerificationRequest, request: Request, db: Session = Depends(get_db)):
     _enforce_rate_limit(request)
-    job = VerificationService(db).verify_text(payload.text)
+    job = VerificationService(db).verify_text(payload.text, direct=payload.direct_claim)
     return job_to_response(job)
 
 
@@ -29,11 +29,12 @@ def verify_text(payload: TextVerificationRequest, request: Request, db: Session 
 async def verify_image(
     request: Request,
     file: UploadFile = File(...),
+    additional: list[UploadFile] | None = File(default=None),
     caption_or_claim: str | None = Form(default=None),
     db: Session = Depends(get_db),
 ):
     _enforce_rate_limit(request)
-    job = await VerificationService(db).verify_image(file, caption_or_claim=caption_or_claim)
+    job = await VerificationService(db).verify_image(file, caption_or_claim=caption_or_claim, additional=additional)
     return job_to_response(job)
 
 

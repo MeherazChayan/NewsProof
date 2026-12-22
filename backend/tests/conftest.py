@@ -1,3 +1,4 @@
+import tempfile
 import os
 
 import pytest
@@ -7,7 +8,15 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 os.environ["DATABASE_URL"] = "sqlite://"
-os.environ["UPLOAD_DIR"] = "/tmp/test_uploads"
+os.environ["UPLOAD_DIR"] = tempfile.mkdtemp(prefix="newsproof-tests-")
+os.environ["GOOGLE_PROGRAMMABLE_SEARCH_API_KEY"] = ""
+os.environ["PARTICIPANT_HASHES"] = "[]"
+os.environ["ASSESSMENT_URL"] = ""
+os.environ["VERIFICATION_ARCHITECTURE"] = "V2"
+os.environ["COHERE_API_KEY"] = ""
+os.environ["BRAVE_SEARCH_API_KEY"] = ""
+os.environ["SERPER_API_KEY"] = ""
+os.environ["REDIS_URL"] = "redis://127.0.0.1:6379/0"
 
 from app.database import Base, get_db  # noqa: E402
 from app.main import app  # noqa: E402

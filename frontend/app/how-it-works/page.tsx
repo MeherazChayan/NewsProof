@@ -1,31 +1,10 @@
 import Link from "next/link";
 
 const sections = [
-  {
-    title: "What NewsProof checks",
-    body:
-      "NewsProof compares the content you submit with source signals, trusted publisher records, and supporting evidence from other reporting to see whether the claim holds up.",
-  },
-  {
-    title: "How provenance helps",
-    body:
-      "When a publisher or platform record includes signed provenance, NewsProof can confirm whether the content matches a recorded source snapshot. That helps us tell apart a traceable source record from missing or altered origin details.",
-  },
-  {
-    title: "What evidence means",
-    body:
-      "Evidence comes from matching source records, related reporting, and other supporting materials that point to the same event or claim. Stronger results usually need more than one useful source.",
-  },
-  {
-    title: "What Not Verifiable means",
-    body:
-      "Not Verifiable does not automatically mean false. It usually means the available source record, corroborating evidence, or content clarity was too limited for a stronger judgment.",
-  },
-  {
-    title: "What the audit trail is",
-    body:
-      "Each verification stores the key steps taken by the system so you can review what was checked, what evidence was found, and how the report was assembled.",
-  },
+  {title:"Claim decisions", body:"Strong evidence establishing every required fact gives Supported. Strong evidence disproving a required fact gives Contradicted. Both together give Conflicting Evidence. Otherwise the result is Insufficient Evidence."},
+  {title:"Reading sources", body:"Relevance, source reliability, contextual consistency and directness each range from 0 to 2. The lowest rating sets passage quality. Repetition adds no weight."},
+  {title:"Provenance and feedback", body:"Publisher records describe the original content. Community agreement counts one vote per participant. Neither changes a factual label."},
+  {title:"When a check stops", body:"No Checkable Claim means extraction found no suitable assertion. Unable to Assess means a processing step failed. Review the transcript and verify a correction as a new version."}
 ];
 
 export default function HowItWorksPage() {

@@ -10,6 +10,7 @@ type VerificationMode = "url" | "text" | "image" | "audio" | "video";
 export function HomeForm() {
   const router = useRouter();
   const [url, setUrl] = useState("");
+  const [direct, setDirect] = useState(false);
   const [text, setText] = useState("");
   const [imageContext, setImageContext] = useState("");
   const [audioContext, setAudioContext] = useState("");
@@ -29,7 +30,7 @@ export function HomeForm() {
         mode === "url"
           ? await verifyUrl(url)
           : mode === "text"
-            ? await verifyText(text)
+            ? await verifyText(text, direct)
             : mode === "image"
               ? await verifyImage(file as File, imageContext)
               : mode === "audio"
@@ -80,19 +81,19 @@ export function HomeForm() {
       )}
 
       {mode === "text" && (
-        <label className="mt-6 block">
+        <div className="mt-6 block">
           <span className="mb-2 block text-sm font-medium">Paste text or claim</span>
           <textarea
             className="min-h-48 w-full rounded-2xl border border-black/10 bg-white px-4 py-3 outline-none"
-            placeholder="Paste a claim, headline, paragraph, or article context here"
+            aria-label="Paste text or claim" placeholder="Paste a claim, headline, paragraph, or article context here"
             value={text}
             onChange={(event) => setText(event.target.value)}
             required
           />
           <p className="mt-2 text-xs text-black/55">
-            We analyze the pasted text using claim extraction, evidence retrieval, and fact-checking.
+            <input aria-label="Verify as one claim" type="checkbox" checked={direct} onChange={e=>setDirect(e.target.checked)}/> Verify as one claim · skip splitting
           </p>
-        </label>
+        </div>
       )}
 
       {mode === "image" && (

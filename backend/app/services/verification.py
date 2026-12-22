@@ -151,138 +151,25 @@ class VerificationService:
         self.vision_reasoning = VisionReasoningService()
         self.source_adapters = SourceAdapterService()
 
-    async def verify_url(self, url: str, fast_mode: bool = False) -> VerificationJob:
-        job = self._create_job(JobInputType.url, url)
-        append_audit_entry(self.db, job, "job_created", {"input_type": "url", "url": url, "fast_mode": fast_mode})
-        try:
-            extracted = await fetch_url_content(url, fast_mode=fast_mode)
-        except UrlFetchError as exc:
-            logger.warning("URL fetch degraded for %s: %s", url, exc)
-            if exc.kind == "timeout":
-                return self._finalize_timeout(job, exc.message)
-            extracted = build_url_fallback_payload(url, exc.extracted_title)
-            extracted.metadata["fetch_failure_stage"] = exc.kind
-            extracted.metadata["fetch_exception_message"] = exc.message
-            if isinstance(extracted.metadata.get("url_fetch_debug"), dict):
-                extracted.metadata["url_fetch_debug"]["exception_message"] = exc.message
-                extracted.metadata["url_fetch_debug"]["http_status_code"] = exc.status_code
-            extracted = await self.source_adapters.adapt_url_payload(url, extracted)
-            append_audit_entry(
-                self.db,
-                job,
-                "url_fetch_degraded",
-                {"reason": exc.message, "kind": exc.kind, "status_code": exc.status_code},
-            )
-            return self._run_pipeline(job, extracted)
-        except Exception as exc:
-            logger.exception("URL verification failed")
-            extracted = build_url_fallback_payload(url)
-            extracted.metadata["fetch_failure_stage"] = "unexpected"
-            extracted.metadata["fetch_exception_message"] = str(exc)
-            if isinstance(extracted.metadata.get("url_fetch_debug"), dict):
-                extracted.metadata["url_fetch_debug"]["exception_message"] = str(exc)
-            extracted = await self.source_adapters.adapt_url_payload(url, extracted)
-            append_audit_entry(self.db, job, "url_fetch_degraded", {"reason": str(exc), "kind": "unexpected"})
-            return self._run_pipeline(job, extracted)
-        extracted = await self.source_adapters.adapt_url_payload(url, extracted)
-        return self._run_pipeline(job, extracted)
+    async def verify_url(self, url: str, fast_mode: bool = False):
+        from app.services.report import submit_url
+        return await submit_url(self, url, fast_mode)
 
-    def verify_text(self, text: str) -> VerificationJob:
-        job = self._create_job(JobInputType.text, text[:5000])
-        append_audit_entry(self.db, job, "job_created", {"input_type": "text"})
-        extracted = build_text_payload(text)
-        extracted = self.source_adapters.adapt_uploaded_media_payload(extracted, "text")
-        return self._run_text_pipeline(job, extracted, text)
+    def verify_text(self, text: str, direct=False):
+        from app.services.report import submit_text
+        return submit_text(self, text, direct)
 
-    async def verify_image(self, upload: UploadFile, caption_or_claim: str | None = None) -> VerificationJob:
-        # Image Verification in NewsProof is a separate verification mode from both URL and Text verification.
-        # Its final score is calculated only from the Image Analysis Layer and the
-        # Cryptographic/Provenance Layer. The Feedback Layer is additional only and stores
-        # review history, expert notes, disputes, and correction requests without affecting
-        # the numeric rating.
-        self._validate_upload(upload, JobInputType.image)
-        job = self._create_job(JobInputType.image, upload.filename)
-        append_audit_entry(self.db, job, "job_created", {"input_type": "image", "filename": upload.filename})
-        path = await self._store_upload(job.id, upload, JobInputType.image)
-        ocr_pipeline = extract_text_details_from_image(path)
-        text = str(ocr_pipeline.get("extracted_text") or "").strip()
-        extracted = build_image_payload(path, upload.filename or "image-upload", text)
-        extracted = self.source_adapters.adapt_uploaded_media_payload(extracted, "image")
-        extracted.metadata["caption_or_claim"] = (caption_or_claim or "").strip() or None
-        extracted.metadata["ocr_pipeline"] = ocr_pipeline
-        uploaded = UploadedFile(
-            job_id=job.id,
-            original_filename=upload.filename or "upload",
-            stored_path=path,
-            mime_type=upload.content_type or "application/octet-stream",
-            file_size=Path(path).stat().st_size,
-        )
-        self.db.add(uploaded)
-        append_audit_entry(
-            self.db,
-            job,
-            "ocr_completed",
-            {"characters": len(text), "ocr_status": ocr_pipeline.get("ocr_status"), "failure_reasons": ocr_pipeline.get("failure_reasons", [])},
-        )
-        return self._run_image_pipeline(job, extracted, path, upload.filename or "image-upload")
+    async def verify_image(self, upload, caption_or_claim=None, additional=None):
+        from app.services.report import submit_media
+        return await submit_media(self, JobInputType.image, [upload, *(additional or [])], caption_or_claim)
 
-    async def verify_audio(
-        self,
-        upload: UploadFile,
-        caption_or_claim: str | None = None,
-        claimed_speaker: str | None = None,
-    ) -> VerificationJob:
-        # Audio Verification in NewsProof is a separate verification mode from URL, Text,
-        # and Image verification. Its final score is calculated only from the Audio
-        # Analysis Layer and the Cryptographic/Provenance Layer. The Feedback Layer is
-        # additional only and stores review history, expert notes, disputes, and
-        # correction requests without affecting the numeric rating.
-        self._validate_upload(upload, JobInputType.audio)
-        job = self._create_job(JobInputType.audio, upload.filename)
-        append_audit_entry(self.db, job, "job_created", {"input_type": "audio", "filename": upload.filename})
-        path = await self._store_upload(job.id, upload, JobInputType.audio)
-        probe = probe_media(path)
-        extracted = build_audio_payload(path, upload.filename or "audio-upload", probe)
-        extracted = self.source_adapters.adapt_uploaded_media_payload(extracted, "audio")
-        extracted.metadata["caption_or_claim"] = (caption_or_claim or "").strip() or None
-        extracted.metadata["claimed_speaker"] = (claimed_speaker or "").strip() or None
-        uploaded = UploadedFile(
-            job_id=job.id,
-            original_filename=upload.filename or "audio-upload",
-            stored_path=path,
-            mime_type=upload.content_type or "application/octet-stream",
-            file_size=Path(path).stat().st_size,
-        )
-        self.db.add(uploaded)
-        append_audit_entry(self.db, job, "audio_processed", {"probe_available": bool(probe)})
-        return self._run_audio_pipeline(job, extracted, path, upload.filename or "audio-upload")
+    async def verify_audio(self, upload, caption_or_claim=None, claimed_speaker=None):
+        from app.services.report import submit_media
+        return await submit_media(self, JobInputType.audio, [upload], caption_or_claim, claimed_speaker)
 
-    async def verify_video(self, upload: UploadFile, caption_or_claim: str | None = None) -> VerificationJob:
-        # Video verification is a separate upload mode that preprocesses audio,
-        # sampled-frame OCR, and metadata before reusing the contextual verifier.
-        self._validate_upload(upload, JobInputType.video)
-        job = self._create_job(JobInputType.video, upload.filename)
-        append_audit_entry(self.db, job, "job_created", {"input_type": "video", "filename": upload.filename})
-        path = await self._store_upload(job.id, upload, JobInputType.video)
-        probe = probe_media(path)
-        extracted = build_video_payload(path, upload.filename or "video-upload", self.settings.upload_dir, probe)
-        extracted = self.source_adapters.adapt_uploaded_media_payload(extracted, "video")
-        extracted.metadata["caption_or_claim"] = (caption_or_claim or "").strip() or None
-        uploaded = UploadedFile(
-            job_id=job.id,
-            original_filename=upload.filename or "video-upload",
-            stored_path=path,
-            mime_type=upload.content_type or "application/octet-stream",
-            file_size=Path(path).stat().st_size,
-        )
-        self.db.add(uploaded)
-        append_audit_entry(
-            self.db,
-            job,
-            "video_processed",
-            {"probe_available": bool(probe), "keyframe_ocr": extracted.metadata.get("derived_from") == "video_keyframe_ocr"},
-        )
-        return self._run_video_pipeline(job, extracted, path, upload.filename or "video-upload")
+    async def verify_video(self, upload, caption_or_claim=None):
+        from app.services.report import submit_media
+        return await submit_media(self, JobInputType.video, [upload], caption_or_claim)
 
     def get_result(self, job_id: uuid.UUID, refresh: bool = False) -> VerificationJob:
         job = self.db.get(VerificationJob, job_id)
@@ -341,6 +228,8 @@ class VerificationService:
 
     def get_consensus(self, job_id: uuid.UUID) -> ConsensusSummaryResponse:
         job = self.get_result(job_id, refresh=False)
+        if job.status == JobStatus.processed:
+            raise HTTPException(409, "Use claim feedback for versioned reports")
         if job.input_type == JobInputType.text:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Text verification uses feedback, not votes")
         layer3 = self._layer3(job, persist_audit=False)
@@ -353,6 +242,8 @@ class VerificationService:
 
     def add_consensus_vote(self, job_id: uuid.UUID, payload: ConsensusVoteRequest) -> ConsensusVoteResponse:
         job = self.get_result(job_id, refresh=False)
+        if job.status == JobStatus.processed:
+            raise HTTPException(409, "Use claim feedback for versioned reports")
         if job.input_type == JobInputType.text:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Text verification uses feedback, not votes")
         extracted = job.extracted_content
@@ -384,6 +275,8 @@ class VerificationService:
 
     def get_feedback(self, job_id: uuid.UUID) -> FeedbackSummaryResponse:
         job = self.get_result(job_id, refresh=False)
+        if job.status == JobStatus.processed:
+            raise HTTPException(409, "Use claim feedback for versioned reports")
         if job.input_type == JobInputType.video:
             record = self._resolve_video_verification_record(job)
             if not record:
@@ -489,6 +382,8 @@ class VerificationService:
 
     def submit_feedback(self, job_id: uuid.UUID, payload: FeedbackEntryRequest) -> FeedbackEntryResponse:
         job = self.get_result(job_id, refresh=False)
+        if job.status == JobStatus.processed:
+            raise HTTPException(409, "Use claim feedback for versioned reports")
         if job.input_type == JobInputType.video:
             record = self._resolve_video_verification_record(job)
             if not record:
@@ -11437,12 +11332,12 @@ class VerificationService:
         self.db.flush()
         return job
 
-    async def _store_upload(self, job_id: uuid.UUID, upload: UploadFile, input_type: JobInputType) -> str:
+    async def _store_upload(self, job_id: uuid.UUID | str, upload: UploadFile, input_type: JobInputType) -> str:
         upload_dir = Path(self.settings.upload_dir)
         upload_dir.mkdir(parents=True, exist_ok=True)
-        destination = upload_dir / f"{job_id}-{upload.filename}"
-        contents = await upload.read()
+        destination = upload_dir / f"{job_id}{Path(upload.filename or '').suffix}"
         max_bytes = self._upload_limit_for(input_type)
+        contents = await upload.read(max_bytes + 1)
         if len(contents) > max_bytes:
             raise HTTPException(
                 status_code=400,

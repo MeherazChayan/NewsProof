@@ -1,3 +1,4 @@
+import { ClaimReport } from "@/components/claim-report";
 import Link from "next/link";
 
 import { AnalysisReport } from "@/components/analysis-report";
@@ -9,6 +10,7 @@ import { getConsensus, getFeedback, getResult } from "@/lib/api";
 export default async function ResultPage({ params }: { params: Promise<{ jobId: string }> }) {
   const { jobId } = await params;
   const result = await getResult(jobId);
+  if (result.analysis_report.version === "dis-1") return <ClaimReport initial={result} />;
   const hasReportLayers = Object.keys(result.layer_results ?? {}).length > 0;
   const canShowFeedback = hasReportLayers && (result.input_type === "text" || result.input_type === "image" || result.input_type === "audio" || result.input_type === "video");
   const feedback = canShowFeedback ? await getFeedback(jobId) : null;

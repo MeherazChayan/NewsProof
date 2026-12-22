@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { VerificationStatus } from "@/lib/types";
 
 const toneMap: Record<VerificationStatus, string> = {
+  Processed: "bg-mist text-ink",
   Verified: "bg-pine text-white",
   "Likely Verified": "bg-accent text-white",
   "Not Verifiable": "bg-mist text-ink",
