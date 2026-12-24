@@ -33,3 +33,8 @@ backend/local.db
 backend/benchmark*/
 experiments/development/cache/
 experiments/development/runs/
+experiments/*/evidence.jsonl
+experiments/*/runs.jsonl
+experiments/*/citation_audit.csv
+*.tsbuildinfo
+experiments/*/sweep.jsonl

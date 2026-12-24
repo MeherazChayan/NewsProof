@@ -7,8 +7,8 @@ import type { VerificationResult } from "@/lib/types";
 
 type Evidence = {
   direction: number; passage: string; url: string; origin: string;
-  R: number; A: number; T: number; D: number; Q?: number; G?: number; kind?:string; published?:string; retrieved_at?:string; title?:string; item_id?:number;
-  answers?: {question:number; answer:string; quote:string; rejection:string}[];
+  R?: number; A?: number; T?: number; D?: number; Q?: number; G?: number; kind?:string; published?:string; retrieved_at?:string; title?:string; item_id?:number;
+  answers?: {question?:number; statement?:string; basis?:string; answer:string; quote:string; rejection:string}[];
   reasons: Record<string,string>;
 };
 type Claim = {
@@ -37,15 +37,16 @@ function Sources({claim, direction, title}:{claim:Claim;direction:number;title:s
     {items.map((e,i)=><article key={i} className="space-y-2 rounded-xl bg-black/5 p-4 text-sm">
       <p>{e.kind} {e.title} {e.published}</p>{e.retrieved_at && <p>Retrieved {e.retrieved_at}</p>}<blockquote>{e.passage}</blockquote>
       {e.answers?.map((a,j)=><div key={j} className="border-l-2 border-pine pl-3">
-        <p className="font-semibold">{claim.questions?.[a.question]}</p>
+        <p className="font-semibold">{a.statement ?? claim.questions?.[a.question ?? -1]}</p>
         {a.rejection ? <p>Excluded from verdict ? {a.rejection}</p> :
           <><p>{a.answer}</p><q>{a.quote}</q></>}
+        {a.basis && a.basis !== "direct" && <p>Too weak to settle the claim: {a.basis}</p>}
       </div>)}
       <a className="underline" href={e.url} target="_blank" rel="noreferrer">{e.url}</a>
       <p>Origin · {e.origin}</p>
-      <details><summary>{e.Q===undefined ? "Eligibility "+e.G : "Quality "+e.Q} · R {e.R} · A {e.A} · T {e.T} · D {e.D}</summary>
+      {e.R !== undefined && <details><summary>{e.Q===undefined ? "Eligibility "+e.G : "Quality "+e.Q} · R {e.R} · A {e.A} · T {e.T} · D {e.D}</summary>
         {Object.entries(e.reasons).map(([k,v])=><p key={k}><b>{k}</b> {v}</p>)}
-      </details>
+      </details>}
     </article>)}
   </section>;
 }

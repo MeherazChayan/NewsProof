@@ -16,6 +16,8 @@ from app.services.content_extraction import fetch_url_content
 from app.services.decision import community
 from app.services.context_v3 import Session as V3Session
 from app.services.context_v4 import Session as V4Session
+from app.services.context_v5 import Session as V5Session
+from app.services.context_v6 import Session as V6Session
 from app.services.media import extract_media_forensics, probe_media, sample_video_frames
 from app.services.ocr import extract_text_details_from_image
 from app.services.transcription_service import TranscriptionService
@@ -35,7 +37,7 @@ def run(db, job, text, context="", metadata=None, limitations=None, failure=None
     notes = list(limitations or [])
     normalized = "\n".join(" ".join(line.split()) for line in text.splitlines() if line.strip())
     architecture=settings.verification_architecture
-    session_type = V4Session if architecture == "V4" else V3Session
+    session_type = {"V4": V4Session, "V5": V5Session, "V6": V6Session}.get(architecture, V3Session)
     v3=session_type(usage,settings) if architecture!="V2" else None
     if not settings.assessment_url and not v3 and not direct:
         notes.append("Limited local claim extraction. Check for omitted assertions.")

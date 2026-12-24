@@ -20,7 +20,9 @@ def tokens(text):
             if len(s)>1 and s not in {"in","an","of","to","is","was","on","the","by","that","for","and"}}
 
 
-def fetch(url):
+def fetch(url,readers=None,timeout=7):
+    """readers holds (content type, parser, byte limit). The default reads HTML only."""
+    readers=readers or (("html",parse_page,2500000),)
     # Pin the checked public address for each hop; preserve Host and TLS server name.
     for _ in range(4):
         u=httpx.URL(url)
@@ -31,25 +33,32 @@ def fetch(url):
         if not addresses or any(not a.is_global or a.is_multicast for a in addresses):
             raise ValueError("Non-public address")
         address=min(addresses,key=lambda a:a.version)
-        with httpx.Client(trust_env=False,timeout=7) as client, client.stream(
+        with httpx.Client(trust_env=False,timeout=timeout) as client, client.stream(
             "GET",u.copy_with(host=str(address)),headers={"Host":u.raw_host.decode(),"User-Agent":"NewsProof/3 research"},
             extensions={"sni_hostname":u.raw_host.decode()}) as res:
             if res.is_redirect:
                 url=urljoin(url,res.headers["location"])
                 continue
             res.raise_for_status()
-            if "html" not in res.headers.get("content-type","").lower():
+            kind=res.headers.get("content-type","").lower()
+            reader=next((r for r in readers if r[0] in kind),None)
+            if not reader:
                 raise ValueError("Non-HTML source")
             buf=bytearray()
             for chunk in res.iter_bytes(32768):
                 buf.extend(chunk)
-                if len(buf)>2500000:
+                if len(buf)>reader[2]:
                     raise ValueError("Page size limit")
-        return parse_page(bytes(buf),url)
+        return reader[1](bytes(buf),url)
     raise ValueError("Redirect limit")
 
 
-def parse_page(content,url):
+def paragraphs(node):
+    paras=[" ".join(p.get_text(" ",strip=True).split()) for p in node.select("p,blockquote,li")]
+    return [p for p in paras if len(p)>=40 and len(tokens(p))>=5]
+
+
+def parse_page(content,url,choose=lambda soup:soup.article or soup.main or soup):
     soup=BeautifulSoup(content,"lxml")
     title=soup.title.get_text(" ",strip=True) if soup.title else ""
     def meta(key):
@@ -60,9 +69,7 @@ def parse_page(content,url):
         pub=soup.time.get("datetime")
     for node in soup.select("script,style,nav,footer,aside,form"):
         node.decompose()
-    body=soup.article or soup.main or soup
-    paras=[" ".join(p.get_text(" ",strip=True).split()) for p in body.select("p,blockquote,li")]
-    paras=[p for p in paras if len(p)>=40 and len(tokens(p))>=5]
+    paras=paragraphs(choose(soup))
     if not paras:
         raise ValueError("No readable paragraphs")
     return dict(url=url,title=title,published=pub,author=meta("author"),publisher=meta("og:site_name"),
@@ -92,7 +99,8 @@ def select(sources,plan,limit):
     return chosen
 
 
-def retrieve(session,plan,queries,exclude=None,*,selector=None,allowed=None):
+def find(session,queries,exclude=None,allowed=None):
+    """Run the searches. Return usable hits by URL and the number of searches that worked."""
     hits={}
     successful=0
     for query in queries:
@@ -116,6 +124,11 @@ def retrieve(session,plan,queries,exclude=None,*,selector=None,allowed=None):
         raise RuntimeError("All required queries failed")
     if successful<len(queries):
         session.notes.append("Partial search failure")
+    return hits,successful
+
+
+def retrieve(session,plan,queries,exclude=None,*,selector=None,allowed=None):
+    hits,successful=find(session,queries,exclude,allowed)
     candidates=[]
     technical=0
     attempted=0

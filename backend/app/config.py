@@ -8,11 +8,19 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    verification_architecture: Literal["V2", "V3-A", "V3-B", "V4"] = "V2"
+    verification_architecture: Literal["V2", "V3-A", "V3-B", "V4", "V5", "V6"] = "V2"
     v4_rerank_model: str = "rerank-v3.5"
     v4_fact_checks: bool = True
     v3_queries: int = 6
     v3_pages: int = 8
+    v5_page_attempts: int = 16
+    v5_rerank_interval: float = 6.5  # Cohere trial keys allow about ten rerank calls a minute
+    v6_searches: int = 8  # includes looking up direct addresses for Google redirect links
+    v6_pages: int = 12
+    v6_challenge_searches: int = 2
+    v6_challenge_pages: int = 3
+    v6_passages: int = 12
+    v6_archive: bool = True  # read Internet Archive copies of pages that refuse access or do not load
     v3_passages: int = 5
     v3_model_calls: int = 12
     v3_retries: int = 1
@@ -23,6 +31,8 @@ class Settings(BaseSettings):
     assessment_url: str = ""
     assessment_key: str = ""
     assessment_model: str = ""
+    anthropic_api_key: str | None = None
+    claude_effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
     participant_hashes: list[str] = []
     trusted_records: dict = {}
     app_env: str = "development"
@@ -60,6 +70,7 @@ class Settings(BaseSettings):
 
     @field_validator(
         "cohere_api_key",
+        "anthropic_api_key",
         "google_programmable_search_api_key",
         "google_programmable_search_engine_id",
         "brave_search_api_key",

@@ -56,7 +56,9 @@ class SerperSearchProvider(SearchProvider):
     def is_configured(self) -> bool:
         return bool(self.settings.serper_api_key)
 
-    def search(self, query: str, expected_domain: str | None = None, limit: int = 5) -> ProviderSearchResult:
+    def search(self, query: str, expected_domain: str | None = None, limit: int = 5, *,
+               between: tuple | None = None, details: bool = False) -> ProviderSearchResult:
+        """between holds two dates, either may be None. details adds Google's date and site label to each result."""
         def failure(reason):
             return ProviderSearchResult(self.provider_name, [], reason)
 
@@ -66,8 +68,12 @@ class SerperSearchProvider(SearchProvider):
             return failure("invalid_query")
         count = min(limit, 10)
         q = f"site:{expected_domain} {query}" if expected_domain else query
+        body = {"q": q, "num": count}
+        if between and any(between):
+            start, end = (d.strftime("%m/%d/%Y") if d else "" for d in between)
+            body["tbs"] = f"cdr:1,cd_min:{start},cd_max:{end}"
         try:
-            response = httpx.post(self.endpoint, json={"q": q, "num": count},
+            response = httpx.post(self.endpoint, json=body,
                                   headers={"X-API-KEY": self.settings.serper_api_key},
                                   timeout=self._request_timeout(), follow_redirects=False)
             if response.status_code in (401, 403):
@@ -104,6 +110,8 @@ class SerperSearchProvider(SearchProvider):
                                 provider=self.provider_name,
                                 score=self._score_result(query, title, snippet, rank, expected_domain, parsed.host),
                                 explanation="Google organic search result retrieved via Serper."))
+            if details:
+                results[-1].update(date=str(item.get("date") or ""), site=str(item.get("displayedLink") or ""))
             if len(results) == count:
                 break
         if not results:

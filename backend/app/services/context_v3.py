@@ -14,14 +14,14 @@ from pathlib import Path
 import httpx
 from pydantic import BaseModel, ConfigDict, Field
 from app.config import get_settings
-from app.services import contextual as v2
+from app.services import claude_provider, contextual as v2
 from app.services.collective import Chain, evaluate, validate_item
 from app.services.decision import Evidence
 from app.services.retrieval_v3 import now, retrieve, select, tokens
 from app.services.search_providers import SerperSearchProvider
 
 LOG=logging.getLogger(__name__)
-_LOCK=threading.Lock()
+_LOCKS={k:threading.Lock() for k in ("model","search","rerank")}  # one pace per provider
 _LAST={}
 STRING={"type":"string"}
 INTEGER={"type":"integer"}
@@ -176,8 +176,8 @@ class Session:
             if kind in self.stopped or self.remaining[kind]<=0:
                 raise v2.Unavailable(kind+" budget unavailable")
             self.remaining[kind]-=1
-            interval=self.settings.v3_min_interval if kind=="model" else .15
-            with _LOCK:
+            interval={"model":self.settings.v3_min_interval,"rerank":self.settings.v5_rerank_interval}.get(kind,.15)
+            with _LOCKS[kind]:
                 time.sleep(max(0,_LAST.get(kind,0)+interval-time.monotonic()))
                 _LAST[kind]=time.monotonic()
             self.usage.append(dict(attempt=attempt+1,service=kind,stage=stage,at=now()))
@@ -193,8 +193,13 @@ class Session:
                     raise
                 time.sleep(.5*(2**attempt))
 
+    def model_key(self,*parts):
+        key=[self.settings.assessment_url,self.settings.assessment_model,*parts]
+        # Effort changes Claude's answer. Other providers keep their existing cache keys.
+        return key+[self.settings.claude_effort] if self.settings.assessment_url==claude_provider.URL else key
+
     def model(self,stage,task,data,schema,validate):
-        key=[self.settings.assessment_url,self.settings.assessment_model,task,data,schema]
+        key=self.model_key(task,data,schema)
         def request():
             raw=v2.completion(task,data,self.usage,schema)
             validate(raw)

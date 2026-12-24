@@ -90,6 +90,11 @@ def check_quote(component, source, answer):
 
 
 class Session(base.Session):
+    rerank_budget = "model"
+
+    def retrieve(self, *args, **kwargs):
+        return retrieve(self, *args, **kwargs)
+
     def rerank(self, plan, pool):
         cfg = self.settings
         if not cfg.cohere_api_key or not cfg.v4_rerank_model:
@@ -108,7 +113,7 @@ class Session(base.Session):
                 raise ValueError("Invalid reranking order")
             return order
         try:
-            order = self.cached("rerank", body, lambda: self.call("model", "rerank", request))
+            order = self.cached("rerank", body, lambda: self.call(self.rerank_budget, "rerank", request))
         except (httpx.HTTPError, ValueError, KeyError, TypeError, base.v2.Unavailable) as exc:
             self.note("BM25 fallback", exc)
             return pool
@@ -197,7 +202,7 @@ class Session(base.Session):
             queries = list(dict.fromkeys(q for q in candidates if q))[:budget-reserve]
             self.pages_left -= reserve * 2
             try:
-                sources = retrieve(self, plan, queries, exclude, selector=self.select, allowed=allowed)
+                sources = self.retrieve(plan, queries, exclude, selector=self.select, allowed=allowed)
             finally:
                 self.pages_left += reserve * 2
         result = self.assess(plan, deepcopy(sources))
@@ -209,7 +214,7 @@ class Session(base.Session):
             if query not in queries:
                 queries.append(query)
                 try:
-                    fresh = retrieve(self, plan, [query], exclude, selector=self.select, allowed=allowed)
+                    fresh = self.retrieve(plan, [query], exclude, selector=self.select, allowed=allowed)
                     if fresh and any(s["url"] not in {p["url"] for p in sources} for s in fresh):
                         combined = self.select(sources + fresh, plan, cfg.v3_passages)
                         result = self.assess(plan, combined)
