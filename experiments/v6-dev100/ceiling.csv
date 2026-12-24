@@ -1,0 +1,10 @@
+﻿evidence,model,verdict,correct,claims,decided,decided_correct,main_score,main_score_95ci,coverage,macro_f1
+annotators,haiku,after code checks,52,102,27,22,0.815,"[0.633, 0.9182]",0.338,0.456
+annotators,haiku,model verdict,65,102,49,39,0.796,"[0.6636, 0.8852]",0.603,0.634
+annotators,sonnet,after code checks,54,102,23,21,0.913,"[0.732, 0.9758]",0.324,0.479
+annotators,sonnet,model verdict,68,102,43,38,0.884,"[0.7552, 0.9493]",0.574,0.656
+annotators,opus,after code checks,58,102,29,26,0.897,"[0.7361, 0.9642]",0.397,0.533
+annotators,opus,model verdict,72,102,54,45,0.833,"[0.7126, 0.9098]",0.691,0.71
+none,haiku,model verdict,50,102,66,34,0.515,"[0.3971, 0.6315]",0.735,0.498
+none,sonnet,model verdict,59,102,88,54,0.614,"[0.5092, 0.7086]",0.868,0.539
+none,opus,model verdict,64,102,95,60,0.632,"[0.5312, 0.7217]",0.956,0.559

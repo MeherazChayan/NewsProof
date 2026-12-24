@@ -1,0 +1,489 @@
+{
+  "claims": 25,
+  "unfinished": 0,
+  "conflict_labels_awaiting_review_or_excluded": 0,
+  "arms": {
+    "V4": {
+      "eligible": 25,
+      "correct": 8,
+      "accuracy": 0.32,
+      "accuracy_95ci": [
+        0.172,
+        0.5159
+      ],
+      "technical_failures": 1,
+      "completed": 24,
+      "completed_accuracy": 0.3333333333333333,
+      "decisive": 7,
+      "decisive_coverage": 0.28,
+      "decisive_correct": 7,
+      "macro_f1": 0.2929292929292929,
+      "classes_present": 3,
+      "prevalence_weighted_accuracy": 0.3616191904047976,
+      "majority_baseline": {
+        "label": "Contradicted",
+        "correct": 16,
+        "accuracy": 0.64
+      },
+      "per_class": {
+        "Supported": {
+          "correct": 1,
+          "actual": 8,
+          "predicted": 1,
+          "precision": 1.0,
+          "recall": 0.125,
+          "f1": 0.2222222222222222
+        },
+        "Contradicted": {
+          "correct": 6,
+          "actual": 16,
+          "predicted": 6,
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5454545454545454
+        },
+        "Insufficient Evidence": {
+          "correct": 1,
+          "actual": 1,
+          "predicted": 17,
+          "precision": 0.058823529411764705,
+          "recall": 1.0,
+          "f1": 0.1111111111111111
+        },
+        "Conflicting Evidence": {
+          "correct": 0,
+          "actual": 0,
+          "predicted": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "V5": {
+      "eligible": 25,
+      "correct": 15,
+      "accuracy": 0.6,
+      "accuracy_95ci": [
+        0.4074,
+        0.766
+      ],
+      "technical_failures": 0,
+      "completed": 25,
+      "completed_accuracy": 0.6,
+      "decisive": 17,
+      "decisive_coverage": 0.68,
+      "decisive_correct": 15,
+      "macro_f1": 0.4484848484848485,
+      "classes_present": 3,
+      "prevalence_weighted_accuracy": 0.5695277361319341,
+      "majority_baseline": {
+        "label": "Contradicted",
+        "correct": 16,
+        "accuracy": 0.64
+      },
+      "per_class": {
+        "Supported": {
+          "correct": 3,
+          "actual": 8,
+          "predicted": 3,
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5454545454545454
+        },
+        "Contradicted": {
+          "correct": 12,
+          "actual": 16,
+          "predicted": 14,
+          "precision": 0.8571428571428571,
+          "recall": 0.75,
+          "f1": 0.8
+        },
+        "Insufficient Evidence": {
+          "correct": 0,
+          "actual": 1,
+          "predicted": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Conflicting Evidence": {
+          "correct": 0,
+          "actual": 0,
+          "predicted": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "V5 first call": {
+      "eligible": 25,
+      "correct": 16,
+      "accuracy": 0.64,
+      "accuracy_95ci": [
+        0.4452,
+        0.7975
+      ],
+      "technical_failures": 0,
+      "completed": 25,
+      "completed_accuracy": 0.64,
+      "decisive": 19,
+      "decisive_coverage": 0.76,
+      "decisive_correct": 16,
+      "macro_f1": 0.45265151515151514,
+      "classes_present": 3,
+      "prevalence_weighted_accuracy": 0.6078898050974513,
+      "majority_baseline": {
+        "label": "Contradicted",
+        "correct": 16,
+        "accuracy": 0.64
+      },
+      "per_class": {
+        "Supported": {
+          "correct": 3,
+          "actual": 8,
+          "predicted": 3,
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5454545454545454
+        },
+        "Contradicted": {
+          "correct": 13,
+          "actual": 16,
+          "predicted": 16,
+          "precision": 0.8125,
+          "recall": 0.8125,
+          "f1": 0.8125
+        },
+        "Insufficient Evidence": {
+          "correct": 0,
+          "actual": 1,
+          "predicted": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Conflicting Evidence": {
+          "correct": 0,
+          "actual": 0,
+          "predicted": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "V5 unchecked model verdict": {
+      "eligible": 25,
+      "correct": 17,
+      "accuracy": 0.68,
+      "accuracy_95ci": [
+        0.4841,
+        0.828
+      ],
+      "technical_failures": 0,
+      "completed": 25,
+      "completed_accuracy": 0.68,
+      "decisive": 21,
+      "decisive_coverage": 0.84,
+      "decisive_correct": 17,
+      "macro_f1": 0.4563279857397504,
+      "classes_present": 3,
+      "prevalence_weighted_accuracy": 0.6462518740629685,
+      "majority_baseline": {
+        "label": "Contradicted",
+        "correct": 16,
+        "accuracy": 0.64
+      },
+      "per_class": {
+        "Supported": {
+          "correct": 3,
+          "actual": 8,
+          "predicted": 3,
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5454545454545454
+        },
+        "Contradicted": {
+          "correct": 14,
+          "actual": 16,
+          "predicted": 18,
+          "precision": 0.7777777777777778,
+          "recall": 0.875,
+          "f1": 0.8235294117647058
+        },
+        "Insufficient Evidence": {
+          "correct": 0,
+          "actual": 1,
+          "predicted": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Conflicting Evidence": {
+          "correct": 0,
+          "actual": 0,
+          "predicted": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    }
+  },
+  "arms_without_leak_flagged_claims": {
+    "V4": {
+      "eligible": 19,
+      "correct": 5,
+      "accuracy": 0.2631578947368421,
+      "accuracy_95ci": [
+        0.1181,
+        0.4879
+      ],
+      "technical_failures": 1,
+      "completed": 18,
+      "completed_accuracy": 0.2777777777777778,
+      "decisive": 4,
+      "decisive_coverage": 0.21052631578947367,
+      "decisive_correct": 4,
+      "macro_f1": 0.2111111111111111,
+      "classes_present": 3,
+      "prevalence_weighted_accuracy": 0.2996501749125437,
+      "majority_baseline": {
+        "label": "Contradicted",
+        "correct": 12,
+        "accuracy": 0.631578947368421
+      },
+      "per_class": {
+        "Supported": {
+          "correct": 0,
+          "actual": 6,
+          "predicted": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Contradicted": {
+          "correct": 4,
+          "actual": 12,
+          "predicted": 4,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "Insufficient Evidence": {
+          "correct": 1,
+          "actual": 1,
+          "predicted": 14,
+          "precision": 0.07142857142857142,
+          "recall": 1.0,
+          "f1": 0.13333333333333333
+        },
+        "Conflicting Evidence": {
+          "correct": 0,
+          "actual": 0,
+          "predicted": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "V5": {
+      "eligible": 19,
+      "correct": 11,
+      "accuracy": 0.5789473684210527,
+      "accuracy_95ci": [
+        0.3628,
+        0.7686
+      ],
+      "technical_failures": 0,
+      "completed": 19,
+      "completed_accuracy": 0.5789473684210527,
+      "decisive": 13,
+      "decisive_coverage": 0.6842105263157895,
+      "decisive_correct": 11,
+      "macro_f1": 0.4275362318840579,
+      "classes_present": 3,
+      "prevalence_weighted_accuracy": 0.5573963018490754,
+      "majority_baseline": {
+        "label": "Contradicted",
+        "correct": 12,
+        "accuracy": 0.631578947368421
+      },
+      "per_class": {
+        "Supported": {
+          "correct": 2,
+          "actual": 6,
+          "predicted": 2,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "Contradicted": {
+          "correct": 9,
+          "actual": 12,
+          "predicted": 11,
+          "precision": 0.8181818181818182,
+          "recall": 0.75,
+          "f1": 0.782608695652174
+        },
+        "Insufficient Evidence": {
+          "correct": 0,
+          "actual": 1,
+          "predicted": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Conflicting Evidence": {
+          "correct": 0,
+          "actual": 0,
+          "predicted": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "V5 first call": {
+      "eligible": 19,
+      "correct": 12,
+      "accuracy": 0.631578947368421,
+      "accuracy_95ci": [
+        0.4104,
+        0.8085
+      ],
+      "technical_failures": 0,
+      "completed": 19,
+      "completed_accuracy": 0.631578947368421,
+      "decisive": 15,
+      "decisive_coverage": 0.7894736842105263,
+      "decisive_correct": 12,
+      "macro_f1": 0.43333333333333335,
+      "classes_present": 3,
+      "prevalence_weighted_accuracy": 0.6085457271364317,
+      "majority_baseline": {
+        "label": "Contradicted",
+        "correct": 12,
+        "accuracy": 0.631578947368421
+      },
+      "per_class": {
+        "Supported": {
+          "correct": 2,
+          "actual": 6,
+          "predicted": 2,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "Contradicted": {
+          "correct": 10,
+          "actual": 12,
+          "predicted": 13,
+          "precision": 0.7692307692307693,
+          "recall": 0.8333333333333334,
+          "f1": 0.8
+        },
+        "Insufficient Evidence": {
+          "correct": 0,
+          "actual": 1,
+          "predicted": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Conflicting Evidence": {
+          "correct": 0,
+          "actual": 0,
+          "predicted": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "V5 unchecked model verdict": {
+      "eligible": 19,
+      "correct": 12,
+      "accuracy": 0.631578947368421,
+      "accuracy_95ci": [
+        0.4104,
+        0.8085
+      ],
+      "technical_failures": 0,
+      "completed": 19,
+      "completed_accuracy": 0.631578947368421,
+      "decisive": 15,
+      "decisive_coverage": 0.7894736842105263,
+      "decisive_correct": 12,
+      "macro_f1": 0.43333333333333335,
+      "classes_present": 3,
+      "prevalence_weighted_accuracy": 0.6085457271364317,
+      "majority_baseline": {
+        "label": "Contradicted",
+        "correct": 12,
+        "accuracy": 0.631578947368421
+      },
+      "per_class": {
+        "Supported": {
+          "correct": 2,
+          "actual": 6,
+          "predicted": 2,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "Contradicted": {
+          "correct": 10,
+          "actual": 12,
+          "predicted": 13,
+          "precision": 0.7692307692307693,
+          "recall": 0.8333333333333334,
+          "f1": 0.8
+        },
+        "Insufficient Evidence": {
+          "correct": 0,
+          "actual": 1,
+          "predicted": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Conflicting Evidence": {
+          "correct": 0,
+          "actual": 0,
+          "predicted": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    }
+  },
+  "model_calls": {
+    "V4": 50,
+    "V5": 36
+  },
+  "tokens": {
+    "V4": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "V5": {
+      "input_tokens": 1063,
+      "output_tokens": 171
+    }
+  },
+  "mean_seconds_including_rate_limit_pauses": {
+    "V4": null,
+    "V5": 0.225
+  },
+  "citations": {
+    "accepted": 66,
+    "offsets_verified": 66,
+    "human_judged": 0,
+    "justified": 0
+  }
+}

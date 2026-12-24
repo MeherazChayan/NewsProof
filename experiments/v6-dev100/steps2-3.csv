@@ -1,0 +1,14 @@
+﻿stage,evidence,model,half,claims,decided,decided_correct,main_score,coverage,correct
+verdict step,annotators,haiku,a,51,21,19,0.905,0.559,34
+verdict step,annotators,haiku,b,51,18,16,0.889,0.5,32
+verdict step,annotators,sonnet,a,51,20,18,0.9,0.529,33
+verdict step,annotators,sonnet,b,51,21,19,0.905,0.559,34
+verdict step,annotators,opus,a,51,29,24,0.828,0.735,37
+verdict step,annotators,opus,b,51,24,22,0.917,0.647,37
+verdict step,V5 pages,haiku,a,51,17,8,0.471,0.294,18
+verdict step,V5 pages,haiku,b,51,14,9,0.643,0.324,23
+verdict step,V5 pages,sonnet,a,51,16,11,0.688,0.353,24
+verdict step,V5 pages,sonnet,b,51,16,11,0.688,0.353,24
+"full pipeline, 10-claim trial",V6 researcher,haiku,a,10,1,1,1.0,0.125,3
+"full pipeline, 10-claim trial",V6 researcher,sonnet,a,10,6,5,0.833,0.625,6
+"full pipeline, 10-claim trial",V6 researcher,opus,a,10,7,5,0.714,0.625,5

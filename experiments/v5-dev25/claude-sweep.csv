@@ -1,0 +1,7 @@
+﻿setting,correct,eligible,macro_f1,wrong_decisive,failures,usd,usd_per_100_claims,seconds
+claude-haiku-5-5:medium,14,25,0.405,1,0,0.021,0.08,8.3
+claude-haiku-5-5:high,8,25,0.291,0,0,0.0276,0.11,10.7
+claude-sonnet-5-6:low,12,25,0.418,0,0,0.2814,1.13,7.8
+claude-sonnet-5-6:medium,10,25,0.375,0,0,0.2984,1.19,8.5
+claude-opus-5-6:low,11,25,0.397,0,0,0.4548,1.82,6.9
+claude-opus-5-6:medium,11,25,0.397,0,0,0.5205,2.08,7.3

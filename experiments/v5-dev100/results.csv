@@ -1,0 +1,103 @@
+﻿record_id,expected,haiku,cohere,haiku_no_dataset_papers,haiku_with_dates
+AVeriTeC:train:0141:text,Contradicted,Contradicted,Insufficient Evidence,Contradicted,Insufficient Evidence
+AVeriTeC:train:2759:text,Supported,Supported,Supported,Supported,Supported
+AVeriTeC:train:0088:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0912:text,Insufficient Evidence,Insufficient Evidence,Contradicted,Insufficient Evidence,Contradicted
+AVeriTeC:train:2707:text,Supported,Contradicted,Insufficient Evidence,Contradicted,Contradicted
+AVeriTeC:train:0114:text,Contradicted,Conflicting Evidence,Supported,Conflicting Evidence,Insufficient Evidence
+AVeriTeC:train:0267:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Contradicted
+AVeriTeC:train:0807:text,Contradicted,Contradicted,Contradicted,Contradicted,Insufficient Evidence
+AVeriTeC:train:0266:text,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:train:2613:text,Contradicted,Insufficient Evidence,Contradicted,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0396:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:1377:text,Contradicted,Contradicted,Contradicted,Contradicted,Insufficient Evidence
+AVeriTeC:train:2302:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:1199:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0695:text,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:development:0139:text,Supported,Insufficient Evidence,Contradicted,Insufficient Evidence,Contradicted
+AVeriTeC:train:1707:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0571:text,Supported,Insufficient Evidence,Contradicted,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0391:text,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:train:0459:text,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:train:0087:text,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:train:0777:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0954:text,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:train:0579:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:1852:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0299:text,Contradicted,Contradicted,Contradicted,Contradicted,Insufficient Evidence
+AVeriTeC:development:0400:text,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:train:0406:text,Contradicted,Insufficient Evidence,Contradicted,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:1471:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:2141:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0856:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0951:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0618:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0514:text,Supported,Supported,Supported,Supported,Supported
+AVeriTeC:train:2920:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:1287:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:2730:text,Supported,Contradicted,Insufficient Evidence,Contradicted,Contradicted
+AVeriTeC:train:1423:text,Contradicted,Contradicted,Supported,Contradicted,Contradicted
+AVeriTeC:train:2089:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0340:text,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:train:1485:text,Supported,Supported,Supported,Supported,Insufficient Evidence
+AVeriTeC:train:2817:text,Contradicted,Insufficient Evidence,Supported,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0282:text,Supported,Supported,Conflicting Evidence,Supported,Supported
+AVeriTeC:train:0202:text,Contradicted,Insufficient Evidence,Contradicted,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:1185:text,Contradicted,Insufficient Evidence,Contradicted,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0623:text,Supported,Contradicted,Insufficient Evidence,Contradicted,Contradicted
+AVeriTeC:train:1740:text,Contradicted,Conflicting Evidence,Conflicting Evidence,Conflicting Evidence,Conflicting Evidence
+AVeriTeC:train:1999:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0386:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:1849:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0333:text,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:development:0066:text,Contradicted,Insufficient Evidence,Contradicted,Insufficient Evidence,Contradicted
+AVeriTeC:train:1461:text,Supported,Supported,Supported,Supported,Supported
+AVeriTeC:development:0383:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:1881:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:2266:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0578:text,Insufficient Evidence,Supported,Conflicting Evidence,Supported,Insufficient Evidence
+AVeriTeC:train:3049:text,Insufficient Evidence,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:train:2203:text,Supported,Contradicted,Contradicted,Contradicted,Insufficient Evidence
+AVeriTeC:train:2119:text,Supported,Insufficient Evidence,Supported,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0022:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:1865:text,Supported,Insufficient Evidence,Contradicted,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:2054:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:2412:text,Supported,Insufficient Evidence,Contradicted,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:1577:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:1811:text,Insufficient Evidence,Supported,Supported,Supported,Insufficient Evidence
+AVeriTeC:train:0337:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0537:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0145:text,Supported,Insufficient Evidence,Contradicted,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:1735:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:2423:text,Supported,Supported,Insufficient Evidence,Supported,Supported
+AVeriTeC:train:0830:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0145:text,Supported,Insufficient Evidence,Supported,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0370:text,Insufficient Evidence,Contradicted,Contradicted,Contradicted,Insufficient Evidence
+AVeriTeC:train:2055:text,Insufficient Evidence,Conflicting Evidence,Conflicting Evidence,Conflicting Evidence,Insufficient Evidence
+AVeriTeC:train:0716:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0183:text,Supported,Supported,Supported,Supported,Supported
+AVeriTeC:development:0104:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0822:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0834:text,Supported,Contradicted,Conflicting Evidence,Contradicted,Insufficient Evidence
+AVeriTeC:train:2918:text,Insufficient Evidence,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:development:0184:text,Insufficient Evidence,Insufficient Evidence,Contradicted,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:1123:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:2584:text,Insufficient Evidence,Supported,Insufficient Evidence,Supported,Supported
+AVeriTeC:train:2389:text,Insufficient Evidence,Insufficient Evidence,Supported,Insufficient Evidence,Supported
+AVeriTeC:train:0903:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0702:text,Insufficient Evidence,Contradicted,Contradicted,Insufficient Evidence,Contradicted
+AVeriTeC:train:2482:text,Insufficient Evidence,Contradicted,Contradicted,Contradicted,Insufficient Evidence
+AVeriTeC:train:2848:text,Insufficient Evidence,Supported,Insufficient Evidence,Supported,Supported
+AVeriTeC:train:1167:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:1766:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:2538:text,Insufficient Evidence,Contradicted,Contradicted,Contradicted,Insufficient Evidence
+AVeriTeC:train:1466:text,Insufficient Evidence,Contradicted,Contradicted,Contradicted,Insufficient Evidence
+AVeriTeC:train:1939:text,Insufficient Evidence,Insufficient Evidence,Contradicted,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:2123:text,Insufficient Evidence,Contradicted,Insufficient Evidence,Contradicted,Contradicted
+AVeriTeC:train:1515:text,Insufficient Evidence,Contradicted,Contradicted,Contradicted,Insufficient Evidence
+AVeriTeC:train:2210:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0608:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:train:0363:text,Insufficient Evidence,Contradicted,Contradicted,Contradicted,Insufficient Evidence
+AVeriTeC:train:0345:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0355:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0016:text,Insufficient Evidence,Insufficient Evidence,Contradicted,Insufficient Evidence,Insufficient Evidence

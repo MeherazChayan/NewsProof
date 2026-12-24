@@ -1,0 +1,26 @@
+﻿record_id,expected,haiku_old_reader,cohere_old_reader,haiku_new_reader,cohere_new_reader
+AVeriTeC:development:0281:text,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:development:0460:text,Supported,Insufficient Evidence,Insufficient Evidence,Supported,Insufficient Evidence
+AVeriTeC:development:0214:text,Supported,Supported,Supported,Supported,Supported
+AVeriTeC:development:0305:text,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:development:0006:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0273:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Contradicted,Contradicted
+AVeriTeC:development:0314:text,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:development:0335:text,Contradicted,Insufficient Evidence,Contradicted,Insufficient Evidence,Contradicted
+AVeriTeC:development:0343:text,Supported,Insufficient Evidence,Contradicted,Insufficient Evidence,Conflicting Evidence
+AVeriTeC:development:0422:text,Contradicted,Insufficient Evidence,Contradicted,Conflicting Evidence,Contradicted
+AVeriTeC:development:0168:text,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:development:0217:text,Supported,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0439:text,Contradicted,Insufficient Evidence,Contradicted,Contradicted,Contradicted
+AVeriTeC:development:0375:text,Supported,Supported,Supported,Supported,Supported
+AVeriTeC:development:0123:text,Contradicted,Contradicted,Contradicted,Insufficient Evidence,Contradicted
+AVeriTeC:development:0389:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Supported,Supported
+AVeriTeC:development:0230:text,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Contradicted
+AVeriTeC:development:0370:text,Supported,Supported,Insufficient Evidence,Insufficient Evidence,Supported
+AVeriTeC:development:0435:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0274:text,Contradicted,Contradicted,Contradicted,Contradicted,Contradicted
+AVeriTeC:development:0023:text,Contradicted,Insufficient Evidence,Contradicted,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0468:text,Contradicted,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0216:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0147:text,Supported,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence,Insufficient Evidence
+AVeriTeC:development:0237:text,Contradicted,Contradicted,Contradicted,Insufficient Evidence,Contradicted

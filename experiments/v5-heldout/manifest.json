@@ -1,0 +1,26 @@
+{
+  "master_sha256": "3dd45e3727d6d00621b4671d510558e8e4b96128960996aba2d398a0f5a97b8a",
+  "seed": 2026,
+  "per_label": 30,
+  "seen_sources": 571,
+  "extra_exclusions": [
+    "comparison.csv"
+  ],
+  "dropped": {
+    "seen source": 29,
+    "shared article": 69
+  },
+  "chosen": {
+    "Refuted": 30,
+    "Supported": 30,
+    "Not Enough Evidence": 30,
+    "Conflicting Evidence/Cherrypicking": 30
+  },
+  "prevalence": {
+    "Supported": 971,
+    "Refuted": 2047,
+    "Not Enough Evidence": 317,
+    "Conflicting Evidence/Cherrypicking": 233
+  },
+  "split_sha256": "e732630adc98016f371fc4c2a3cefda673c5e2b6f5e99ca4bbbd7857afa918db"
+}
