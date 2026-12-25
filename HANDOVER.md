@@ -1,6 +1,6 @@
 # NewsProof handover for Chayan
 
-24 December 2026. Written for you or your own coding assistant to carry on from. Branch: `recent-claims-sheet`.
+25 December 2026. Written for you or your own coding assistant to carry on from. Branch: `recent-claims-sheet`.
 
 ## Where it stands
 
@@ -21,6 +21,29 @@
 verdict comes with quotes from named pages. It cannot claim that searching made the verdicts more accurate.
 
 The headline measure was chosen after the development results and before the final test. PROTOCOL.md says so, and the paper should too.
+
+## New on 25 December: what you asked for
+
+**Projected score on the whole dataset** (`experiments/projection/PROJECTION.md`). It scales the 66 tested claims to the dataset's mix of
+labels. It is a simulation, so call it projected in the paper, never measured.
+
+| Inputs | Overall accuracy | Right when it says Supported or Contradicted |
+|---|---|---|
+| Text (3,568) | 53% (40 to 65%) | 79% (68 to 86%) |
+| Image and text (945), untested | 62% (42 to 80%) | 90% (76 to 98%) |
+| All source claims (4,513) | 55% (41 to 68%) | 81% (70 to 89%) |
+| URL (2,555), if every page could be read | 56% (41 to 70%) | 83% (71 to 90%) |
+
+- On all source claims, the same model without evidence projects to 73% overall accuracy, and always answering Contradicted gets 65%.
+  Report both beside V6.
+- The same file has the breakdown by label, input format and claim type. The numbers per claim type are too small to rank the types.
+
+**Formulas for every layer** are in `docs/layer-formulas.md`. There is no combined score, because the three dimensions stay independent.
+
+**Two problems found, not fixed:**
+- URL input mostly fails on this dataset. Of 120 random links, 13 gave text that seemed to contain the claim. That puts URL accuracy near 6% today.
+- The page reader accepts "One more step" robot-check pages from archive sites as articles (10 of the 120). Start at `submit_url` in
+  `backend/app/services/report.py` and `fetch_url_content` in `content_extraction.py`.
 
 ## Next job: 60 recent claims
 
@@ -63,6 +86,8 @@ Reinstall `backend/requirements.txt`: `anthropic` and `pypdf` are new. Use your 
 | What | File |
 |---|---|
 | Architecture, formulas and a worked claim | `docs/contextual-v6.md` |
+| Formulas for every layer | `docs/layer-formulas.md` |
+| Projected score on the whole dataset, by format and claim type | `experiments/projection/PROJECTION.md` |
 | V6 verdict and rules | `backend/app/services/context_v6.py` |
 | Search and page reading | `backend/app/services/researcher.py` |
 | Claude calls | `backend/app/services/claude_provider.py` |

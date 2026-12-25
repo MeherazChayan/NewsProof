@@ -1,0 +1,16 @@
+type,system,claims,right,low,high,decided,decided_right,decided_low,decided_high
+Numerical Claim,V6,17,4,0.096,0.473,6,2,0.097,0.7
+Event/Property Claim,V6,41,23,0.41,0.701,29,18,0.44,0.773
+Position Statement,V6,5,4,0.376,0.964,3,3,0.438,1.0
+Quote Verification,V6,7,2,0.082,0.641,4,2,0.15,0.85
+Causal Claim,V6,9,6,0.354,0.879,6,5,0.436,0.97
+Numerical Claim,No evidence,17,9,0.31,0.738,11,6,0.28,0.787
+Event/Property Claim,No evidence,41,24,0.434,0.722,37,22,0.435,0.737
+Position Statement,No evidence,5,3,0.231,0.882,4,3,0.301,0.954
+Quote Verification,No evidence,7,5,0.359,0.918,7,5,0.359,0.918
+Causal Claim,No evidence,9,6,0.354,0.879,6,5,0.436,0.97
+Numerical Claim,"V6, development claims",36,18,0.345,0.655,20,11,0.342,0.742
+Event/Property Claim,"V6, development claims",57,32,0.433,0.682,37,26,0.542,0.825
+Position Statement,"V6, development claims",4,4,0.51,1.0,1,1,0.207,1.0
+Quote Verification,"V6, development claims",11,7,0.354,0.848,6,5,0.436,0.97
+Causal Claim,"V6, development claims",10,6,0.313,0.832,5,4,0.376,0.964

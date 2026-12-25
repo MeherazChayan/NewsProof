@@ -1,0 +1,141 @@
+group,system,inputs,metric,projected,low,high
+Text,V6,3568,accuracy,0.529,0.4,0.654
+Text,V6,3568,accuracy_without_conflict,0.566,0.428,0.7
+Text,V6,3568,decided,0.637,0.502,0.762
+Text,V6,3568,right_when_decides,0.787,0.683,0.864
+Text,V6,3568,right_when_decides_without_conflict,0.841,0.731,0.92
+Text,V6,3568,coverage,0.638,0.49,0.777
+Text,Always Contradicted,3568,accuracy,0.574,,
+Image and text,V6,945,accuracy,0.621,0.423,0.798
+Image and text,V6,945,accuracy_without_conflict,0.626,0.426,0.804
+Image and text,V6,945,decided,0.678,0.49,0.85
+Image and text,V6,945,right_when_decides,0.904,0.757,0.978
+Image and text,V6,945,right_when_decides_without_conflict,0.911,0.761,0.983
+Image and text,V6,945,coverage,0.679,0.486,0.858
+Image and text,Always Contradicted,945,accuracy,0.949,,
+All source claims,V6,4513,accuracy,0.549,0.405,0.681
+All source claims,V6,4513,accuracy_without_conflict,0.579,0.427,0.72
+All source claims,V6,4513,decided,0.645,0.499,0.779
+All source claims,V6,4513,right_when_decides,0.813,0.701,0.887
+All source claims,V6,4513,right_when_decides_without_conflict,0.857,0.739,0.933
+All source claims,V6,4513,coverage,0.648,0.488,0.793
+All source claims,Always Contradicted,4513,accuracy,0.652,,
+"URL, if every page worked",V6,2555,accuracy,0.56,0.411,0.699
+"URL, if every page worked",V6,2555,accuracy_without_conflict,0.586,0.43,0.731
+"URL, if every page worked",V6,2555,decided,0.65,0.501,0.789
+"URL, if every page worked",V6,2555,right_when_decides,0.828,0.709,0.903
+"URL, if every page worked",V6,2555,right_when_decides_without_conflict,0.864,0.742,0.94
+"URL, if every page worked",V6,2555,coverage,0.652,0.49,0.802
+"URL, if every page worked",Always Contradicted,2555,accuracy,0.694,,
+"URL, at the measured page rate",V6,2555,accuracy,0.061,0.029,0.102
+"URL, at the measured page rate",V6,2555,accuracy_without_conflict,0.063,0.03,0.106
+"URL, at the measured page rate",V6,2555,decided,0.07,0.034,0.117
+"URL, at the measured page rate",V6,2555,right_when_decides,0.828,0.688,0.919
+"URL, at the measured page rate",V6,2555,right_when_decides_without_conflict,0.864,0.721,0.953
+"URL, at the measured page rate",V6,2555,coverage,0.071,0.034,0.118
+"URL, at the measured page rate",Always Contradicted,2555,accuracy,0.694,,
+Text,No evidence,3568,accuracy,0.697,0.589,0.789
+Text,No evidence,3568,accuracy_without_conflict,0.746,0.631,0.844
+Text,No evidence,3568,decided,0.872,0.774,0.953
+Text,No evidence,3568,right_when_decides,0.781,0.695,0.845
+Text,No evidence,3568,right_when_decides_without_conflict,0.834,0.743,0.902
+Text,No evidence,3568,coverage,0.88,0.77,0.968
+Text,Always Contradicted,3568,accuracy,0.574,,
+Image and text,No evidence,945,accuracy,0.837,0.684,0.963
+Image and text,No evidence,945,accuracy_without_conflict,0.843,0.689,0.97
+Image and text,No evidence,945,decided,0.905,0.771,0.994
+Image and text,No evidence,945,right_when_decides,0.92,0.81,0.973
+Image and text,No evidence,945,right_when_decides_without_conflict,0.926,0.815,0.98
+Image and text,No evidence,945,coverage,0.907,0.771,0.999
+Image and text,Always Contradicted,945,accuracy,0.949,,
+All source claims,No evidence,4513,accuracy,0.726,0.619,0.822
+All source claims,No evidence,4513,accuracy_without_conflict,0.767,0.654,0.868
+All source claims,No evidence,4513,decided,0.879,0.78,0.958
+All source claims,No evidence,4513,right_when_decides,0.811,0.723,0.874
+All source claims,No evidence,4513,right_when_decides_without_conflict,0.855,0.762,0.921
+All source claims,No evidence,4513,coverage,0.886,0.777,0.972
+All source claims,Always Contradicted,4513,accuracy,0.652,,
+"URL, if every page worked",No evidence,2555,accuracy,0.743,0.626,0.839
+"URL, if every page worked",No evidence,2555,accuracy_without_conflict,0.777,0.655,0.878
+"URL, if every page worked",No evidence,2555,decided,0.883,0.777,0.963
+"URL, if every page worked",No evidence,2555,right_when_decides,0.828,0.739,0.888
+"URL, if every page worked",No evidence,2555,right_when_decides_without_conflict,0.864,0.771,0.927
+"URL, if every page worked",No evidence,2555,coverage,0.889,0.778,0.977
+"URL, if every page worked",Always Contradicted,2555,accuracy,0.694,,
+"URL, at the measured page rate",No evidence,2555,accuracy,0.081,0.04,0.129
+"URL, at the measured page rate",No evidence,2555,accuracy_without_conflict,0.084,0.042,0.135
+"URL, at the measured page rate",No evidence,2555,decided,0.096,0.049,0.152
+"URL, at the measured page rate",No evidence,2555,right_when_decides,0.828,0.73,0.905
+"URL, at the measured page rate",No evidence,2555,right_when_decides_without_conflict,0.864,0.763,0.94
+"URL, at the measured page rate",No evidence,2555,coverage,0.096,0.049,0.153
+"URL, at the measured page rate",Always Contradicted,2555,accuracy,0.694,,
+Text,"V6, development claims",3568,accuracy,0.547,0.441,0.654
+Text,"V6, development claims",3568,accuracy_without_conflict,0.586,0.471,0.699
+Text,"V6, development claims",3568,decided,0.645,0.535,0.751
+Text,"V6, development claims",3568,right_when_decides,0.784,0.692,0.861
+Text,"V6, development claims",3568,right_when_decides_without_conflict,0.835,0.739,0.916
+Text,"V6, development claims",3568,coverage,0.666,0.544,0.783
+Text,Always Contradicted,3568,accuracy,0.574,,
+Image and text,"V6, development claims",945,accuracy,0.581,0.415,0.737
+Image and text,"V6, development claims",945,accuracy_without_conflict,0.586,0.418,0.742
+Image and text,"V6, development claims",945,decided,0.643,0.48,0.795
+Image and text,"V6, development claims",945,right_when_decides,0.885,0.75,0.977
+Image and text,"V6, development claims",945,right_when_decides_without_conflict,0.891,0.757,0.984
+Image and text,"V6, development claims",945,coverage,0.648,0.481,0.804
+Image and text,Always Contradicted,945,accuracy,0.949,,
+All source claims,"V6, development claims",4513,accuracy,0.555,0.437,0.667
+All source claims,"V6, development claims",4513,accuracy_without_conflict,0.586,0.461,0.705
+All source claims,"V6, development claims",4513,decided,0.645,0.526,0.753
+All source claims,"V6, development claims",4513,right_when_decides,0.805,0.705,0.883
+All source claims,"V6, development claims",4513,right_when_decides_without_conflict,0.848,0.743,0.928
+All source claims,"V6, development claims",4513,coverage,0.662,0.531,0.782
+All source claims,Always Contradicted,4513,accuracy,0.652,,
+"URL, if every page worked","V6, development claims",2555,accuracy,0.56,0.436,0.677
+"URL, if every page worked","V6, development claims",2555,accuracy_without_conflict,0.586,0.456,0.709
+"URL, if every page worked","V6, development claims",2555,decided,0.644,0.518,0.76
+"URL, if every page worked","V6, development claims",2555,right_when_decides,0.818,0.712,0.899
+"URL, if every page worked","V6, development claims",2555,right_when_decides_without_conflict,0.853,0.745,0.936
+"URL, if every page worked","V6, development claims",2555,coverage,0.66,0.521,0.785
+"URL, if every page worked",Always Contradicted,2555,accuracy,0.694,,
+"URL, at the measured page rate","V6, development claims",2555,accuracy,0.061,0.029,0.101
+"URL, at the measured page rate","V6, development claims",2555,accuracy_without_conflict,0.063,0.03,0.106
+"URL, at the measured page rate","V6, development claims",2555,decided,0.07,0.034,0.115
+"URL, at the measured page rate","V6, development claims",2555,right_when_decides,0.818,0.696,0.913
+"URL, at the measured page rate","V6, development claims",2555,right_when_decides_without_conflict,0.853,0.73,0.947
+"URL, at the measured page rate","V6, development claims",2555,coverage,0.071,0.034,0.118
+"URL, at the measured page rate",Always Contradicted,2555,accuracy,0.694,,
+Type: Event/Property Claim,V6,2079,accuracy,0.541,0.4,0.672
+Type: Event/Property Claim,V6,2079,accuracy_without_conflict,0.58,0.428,0.721
+Type: Event/Property Claim,V6,2079,decided,0.644,0.498,0.774
+Type: Event/Property Claim,V6,2079,right_when_decides,0.806,0.694,0.881
+Type: Event/Property Claim,V6,2079,right_when_decides_without_conflict,0.862,0.744,0.938
+Type: Event/Property Claim,V6,2079,coverage,0.646,0.484,0.789
+Type: Event/Property Claim,Always Contradicted,2079,accuracy,0.637,,
+Type: Numerical Claim,V6,1154,accuracy,0.492,0.374,0.614
+Type: Numerical Claim,V6,1154,accuracy_without_conflict,0.525,0.399,0.654
+Type: Numerical Claim,V6,1154,decided,0.612,0.487,0.737
+Type: Numerical Claim,V6,1154,right_when_decides,0.731,0.626,0.815
+Type: Numerical Claim,V6,1154,right_when_decides_without_conflict,0.78,0.67,0.867
+Type: Numerical Claim,V6,1154,coverage,0.607,0.46,0.751
+Type: Numerical Claim,Always Contradicted,1154,accuracy,0.361,,
+Type: Causal Claim,V6,407,accuracy,0.536,0.388,0.678
+Type: Causal Claim,V6,407,accuracy_without_conflict,0.588,0.426,0.744
+Type: Causal Claim,V6,407,decided,0.65,0.501,0.791
+Type: Causal Claim,V6,407,right_when_decides,0.792,0.665,0.875
+Type: Causal Claim,V6,407,right_when_decides_without_conflict,0.865,0.733,0.946
+Type: Causal Claim,V6,407,coverage,0.654,0.488,0.814
+Type: Causal Claim,Always Contradicted,407,accuracy,0.676,,
+Type: Quote Verification,V6,364,accuracy,0.566,0.396,0.728
+Type: Quote Verification,V6,364,accuracy_without_conflict,0.601,0.42,0.773
+Type: Quote Verification,V6,364,decided,0.66,0.489,0.816
+Type: Quote Verification,V6,364,right_when_decides,0.832,0.69,0.913
+Type: Quote Verification,V6,364,right_when_decides_without_conflict,0.879,0.734,0.96
+Type: Quote Verification,V6,364,coverage,0.664,0.477,0.833
+Type: Quote Verification,Always Contradicted,364,accuracy,0.769,,
+Type: Position Statement,V6,267,accuracy,0.527,0.382,0.663
+Type: Position Statement,V6,267,accuracy_without_conflict,0.563,0.408,0.708
+Type: Position Statement,V6,267,decided,0.637,0.483,0.772
+Type: Position Statement,V6,267,right_when_decides,0.777,0.654,0.865
+Type: Position Statement,V6,267,right_when_decides_without_conflict,0.829,0.698,0.917
+Type: Position Statement,V6,267,coverage,0.638,0.471,0.785
+Type: Position Statement,Always Contradicted,267,accuracy,0.569,,
